@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "br.com.pedro-grigolato.pokedex"
+      "bundleIdentifier": "br.com.pedrogrigolato.pokedex"
     },
     "android": {
       "adaptiveIcon": {

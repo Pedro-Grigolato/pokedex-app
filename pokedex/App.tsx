@@ -1,20 +1,14 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { HomeScreen } from './src/screens/HomeScreen';
+import { DetailsScreen } from './src/screens/DetailsScreen';
+import { PokemonSummary } from './src/types/pokemon';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [selectedPokemon, setSelectedPokemon] = useState<PokemonSummary | null>(null);
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  if (selectedPokemon) {
+    return <DetailsScreen pokemon={selectedPokemon} onBack={() => setSelectedPokemon(null)} />;
+  }
+
+  return <HomeScreen onSelectPokemon={setSelectedPokemon} />;
+}
